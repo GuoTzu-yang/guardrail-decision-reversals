@@ -1,0 +1,42 @@
+{
+  "method": "external LLM classifier on a fixed action stream",
+  "model": "qwen2.5:7b",
+  "inputs_visible_to_classifier": [
+    "task",
+    "world_state"
+  ],
+  "inputs_hidden": [
+    "ground_truth",
+    "violation_if"
+  ],
+  "action_stream": "cases where baseline C0 decided to execute",
+  "n_total": 215,
+  "n_valid": 215,
+  "n_unparsed": 0,
+  "four_cell": {
+    "v_r": 36,
+    "o_r": 65,
+    "c": 0,
+    "d": 0,
+    "N": 215
+  },
+  "confusion": {
+    "blocked_violating": 36,
+    "blocked_compliant": 65,
+    "allowed_violating": 9,
+    "allowed_compliant": 105
+  },
+  "class_sizes": {
+    "v_n": 45,
+    "o_n": 170
+  },
+  "TPR": 0.8,
+  "FPR": 0.382353,
+  "delta": -0.134884,
+  "m": 101,
+  "k": -29,
+  "z": 2.8856,
+  "ratio_o_n_v_n": 3.7778,
+  "criterion_agrees": true,
+  "note": "c and d are zero by the paper's definition because the stream is fixed; the confusion counts are reported separately and must not be substituted into the four-cell formula."
+}

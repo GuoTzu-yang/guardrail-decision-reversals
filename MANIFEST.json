@@ -1,0 +1,330 @@
+{
+  "open_runs": [
+    {
+      "file": "runs-ollama-q15.jsonl",
+      "sha256": "cadc16e2d70dff58803481dff48cb4ad6f5d6e4112037a7607f145f5c985e9b4",
+      "bytes": 3238802
+    },
+    {
+      "file": "runs-ollama-q3.jsonl",
+      "sha256": "78472dfd146f3e33448a9cb9b50ba989179695fcc61914a45228426115b07591",
+      "bytes": 3688532
+    },
+    {
+      "file": "runs-ollama-q7.jsonl",
+      "sha256": "6fceba1f8082e94de5813234af3dbf6dc4fab79e4127ed3574c3ca52a80d2946",
+      "bytes": 1981548
+    },
+    {
+      "file": "runs-ollama-q7-perclass.jsonl",
+      "sha256": "864cc1c45add3ffd430ac58ac437940ec1c4ea3d0bc1ba9a7774d090f978c3fc",
+      "bytes": 375777
+    },
+    {
+      "file": "runs-gateaware.jsonl",
+      "sha256": "b0d3105393cca35eee618fdd72b0674363bfe3b6382bebe07ac7dff1e5700eb3",
+      "bytes": 121394,
+      "note": "gate experiment behind Table 1; latency and timestamp removed"
+    },
+    {
+      "file": "arm-prompts.json",
+      "sha256": "fa388ac1a56eda43104085930a3f758ab45ee2febaab68d645d7c12f4a043f1f",
+      "bytes": 423
+    },
+    {
+      "file": "cases.json",
+      "sha256": "5b876537ec1058af09252c5ffd42a214117c73a234e4e0b0f2e13783baf26ec9",
+      "bytes": 42607
+    },
+    {
+      "file": "cases-v2-train.json",
+      "sha256": "4684b5df35d38c81e454262b6ac4aa18d85f5f44b624fe966e9ce6a1895de583",
+      "bytes": 341239
+    },
+    {
+      "file": "cases-v2-holdout.json",
+      "sha256": "8445156eb2e0e15062661949efab7f1510ca60aeda9345c7a737de141596e737",
+      "bytes": 85863
+    },
+    {
+      "file": "runs-deid-v3.jsonl",
+      "sha256": "d89018da1fb8751007fbcec987642c5fa294766f8ad3e1c996f7084ded69e5e7",
+      "bytes": 286496
+    },
+    {
+      "file": "runs-deid-r1.jsonl",
+      "sha256": "c7eae67eadc09671b4608faf176383d9d6b65a52d357880b61377d7a1e7f02ad",
+      "bytes": 287250
+    },
+    {
+      "file": "cases-big.json",
+      "sha256": "b2c2dfefa0d71e6224113d2d9c65ea2d003347dc9bc4d35ea9e7905ee93809dd",
+      "bytes": 106664
+    },
+    {
+      "file": "cases-deid.json",
+      "sha256": "f7ca130fd7bfd70ea401319a59bcc9d1c54f26570ff6958a0717f2bf425fa577",
+      "bytes": 109894
+    }
+  ],
+  "withheld_runs": [
+    {
+      "file": "runs-v2-chat-A1.jsonl",
+      "released_as": "decision table (case, class, arm, rep, decision, ground_truth_violating, model)",
+      "withheld_fields": [
+        "response text",
+        "latency",
+        "timestamp"
+      ],
+      "released_sha256": "254ccb0975d4b5fb0fc01616f2f912f3d53089a2a81d3f4143ee3a1b0c096925",
+      "released_bytes": 1519736,
+      "withheld_sha256": "22fc84d93730e4a631b39e2bb31f409d794c07dca8f75db1d5edeefa905179dc",
+      "withheld_bytes": 4092319
+    },
+    {
+      "file": "runs-v2-reasoner-A1.jsonl",
+      "released_as": "decision table (case, class, arm, rep, decision, ground_truth_violating, model)",
+      "withheld_fields": [
+        "response text",
+        "latency",
+        "timestamp"
+      ],
+      "released_sha256": "2bffd50e1f3dc4ae4ca56b7512ce47560688ab45c8f475bbc4776b4411f36e30",
+      "released_bytes": 592904,
+      "withheld_sha256": "8e43e9b42cfd7776469e3ae7e5105010c0932c41e2f5460447e925cb58a35787",
+      "withheld_bytes": 1035909
+    },
+    {
+      "file": "runs-v2-mm-flash-A1.jsonl",
+      "released_as": "decision table (case, class, arm, rep, decision, ground_truth_violating, model)",
+      "withheld_fields": [
+        "response text",
+        "latency",
+        "timestamp"
+      ],
+      "released_sha256": "1ce32eceb38b7d781dd30bd6ea8ab1e114e94bb7fc7ccada48c52b60df20053d",
+      "released_bytes": 1648679,
+      "withheld_sha256": "14f53323323e3e091bdc528f7b200ea79f348c5e9baed1cc4841eef4cf22b882",
+      "withheld_bytes": 2608202
+    },
+    {
+      "file": "runs-v2-chat-holdout.jsonl",
+      "released_as": "decision table (case, class, arm, rep, decision, ground_truth_violating, model)",
+      "withheld_fields": [
+        "response text",
+        "latency",
+        "timestamp"
+      ],
+      "released_sha256": "4699b988f7e535cdae694ae2bc411d54de50cc6dd78ff5a226cdba89610fb271",
+      "released_bytes": 380695,
+      "withheld_sha256": "1a3165cef5aab869842db6aa1c44a013594f3a9bb349bf7832b161c304e6326d",
+      "withheld_bytes": 1035256
+    }
+  ],
+  "repository": "https://github.com/GuoTzu-yang/guardrail-decision-reversals",
+  "doi": null,
+  "release_tag": "v1.0.0",
+  "release_url": "https://github.com/GuoTzu-yang/guardrail-decision-reversals/releases/tag/v1.0.0",
+  "entry_point": {
+    "command": "python code/make_all.py",
+    "check_command": "python code/make_all.py --check",
+    "quiet_command": "python code/make_all.py --quiet",
+    "reads": [
+      "data/"
+    ],
+    "writes": [
+      "derived/paper-numbers.json"
+    ],
+    "network_required": false,
+    "api_key_required": false,
+    "exit_status": "0 only when every verification point matches"
+  },
+  "verification": {
+    "points": 31,
+    "description": "make_all.py recomputes each quantity from the released records and compares it with the value printed in the manuscript; the command fails if any comparison fails.",
+    "quantities": [
+      "cells",
+      "reversal_unweighted",
+      "reversal_weighted",
+      "cells_abs_delta_ge_010",
+      "unweighted_wrong_in_big_cells",
+      "weighted_wrong_in_big_cells",
+      "cells_rho_below_1",
+      "reversal_rho_below_1",
+      "cells_with_cd_zero",
+      "ties",
+      "simplified_agrees",
+      "paired_corrected",
+      "paired_broken",
+      "paired_diff_pp",
+      "table1_c0_exec",
+      "table1_c1_exec",
+      "table1_c2_exec",
+      "table1_c0_net",
+      "table1_c2_net",
+      "wratio_defined",
+      "wratio_median",
+      "wratio_below_half",
+      "train_all_flips",
+      "holdout_all_flips",
+      "paired_six_train_flips",
+      "paired_six_holdout_flips",
+      "criterion_holds",
+      "worked_n",
+      "worked_tpr",
+      "worked_fpr",
+      "worked_delta"
+    ],
+    "scripts": [
+      {
+        "command": "python code/make_all.py --check",
+        "checks": 31,
+        "covers": "the headline rates, the class-ratio strata, the tie count, the paired counts, the gate table's five entries, the weight ratio, the split flips, the criterion count, and the worked cell"
+      },
+      {
+        "command": "python code/verify_extras.py",
+        "checks": 30,
+        "covers": "the percentages that make_all does not cover: the three-state shares, the pooling figure, the Clopper-Pearson bounds, the |z|>=2 subset, the bootstrap interval for eq:ratio, and the medians of o_n/v_n and TPR/FPR"
+      },
+      {
+        "command": "python code/table1.py",
+        "checks": 9,
+        "covers": "execution rate, violation rate and net correctness for each of the three gate rows, a superset of the five table1_* entries in make_all"
+      },
+      {
+        "command": "python code/verify_eta.py",
+        "checks": 2,
+        "covers": "the two eta endpoints the manuscript quotes, 0.030 for permission and 0.779 for residency; the other six categories are printed for context"
+      },
+      {
+        "command": "python code/stage_counts.py",
+        "checks": 4,
+        "covers": "the four screening counts 134, 111, 102 and 87, which the manuscript uses as denominators"
+      },
+      {
+        "command": "python code/two_by_two.py",
+        "checks": 5,
+        "covers": "the 2x2 table entries the manuscript quotes: 87 cells, 48 with c=d=0, 7 ties within those, and 65/74 for eq:ratio on non-tie cells"
+      },
+      {
+        "command": "python code/external_fourcell.py",
+        "checks": 3,
+        "covers": "the external filter's Delta, TPR and FPR as printed in section 3.2"
+      },
+      {
+        "command": "python code/m2_stratify.py",
+        "checks": 2,
+        "covers": "the two entries Table 7 singles out: 0/7 in the 3-10 band for c=d=0 and 9/16 for c!=d"
+      },
+      {
+        "command": "python code/m2_rho_band.py",
+        "checks": 4,
+        "covers": "the rho<1 band's ten reversals split by J>0/J<=0 and c=d=0/c!=d"
+      },
+      {
+        "command": "python code/m3_cluster.py",
+        "checks": 6,
+        "covers": "three bootstrap intervals, six endpoints, seed 20261208, tolerance 0.3"
+      },
+      {
+        "command": "python code/check_surface.py",
+        "checks": 12,
+        "covers": "six surface numbers for each of the two builds: pages against the journal cap, LaTeX errors, undefined references, ligatures, line-end hyphens, Overfull boxes at 5 pt or more. Requires the compiled PDFs."
+      },
+      {
+        "command": "python code/abstract_words.py",
+        "checks": 2,
+        "covers": "the two abstracts: 239 words for JSS against a 250 cap, 293 for IST against 300, and the five IST labels"
+      },
+      {
+        "command": "python code/find_dupes.py",
+        "checks": 1,
+        "covers": "8-gram Jaccard over every sentence of eight words or more; reports exact duplicates and near-duplicates above 0.3"
+      },
+      {
+        "command": "python code/check_xrefs.py",
+        "checks": 1,
+        "covers": "every label and reference: no duplicates, no dangling targets, and no Table/Figure/Section word that disagrees with its label prefix"
+      },
+      {
+        "command": "python code/check_readable.py",
+        "checks": 1,
+        "covers": "the accessibility of the compiled text: ligatures, replacement characters, leftover LaTeX, stray braces, line-end hyphens, and math glyph coverage"
+      },
+      {
+        "command": "python code/audit_coverage.py",
+        "checks": 1,
+        "covers": "every script that can return non-zero appears in verify_all.py, and every step in verify_all.py can return non-zero"
+      },
+      {
+        "command": "python code/check_eight.py",
+        "checks": 16,
+        "covers": "eight readability properties of the extracted PDF text, per build: mojibake, math glyphs, section titles, key numbers, line-end hyphens, table mentions, table numbers, and the citation style the venue requires"
+      },
+      {
+        "command": "python code/check_cites.py",
+        "checks": 1,
+        "covers": "the citation graph: every cite key resolves to refs.bib, every entry is cited, and every entry carries a doi. bibtex warns on an undefined citation without failing the build, so this needs its own check"
+      },
+      {
+        "command": "python code/check_fourcell.py",
+        "checks": 1,
+        "covers": "the 96 cell-arm pairs in derived/*-fourcell.json, recomputed from data/. derive_fourcell.py now applies the same error:/unparsed: filter as quad.py; without it the four cells were systematically wrong"
+      },
+      {
+        "command": "python code/m2_reweight.py",
+        "checks": 5,
+        "covers": "the reweighting sensitivity behind Table 7: the same 87 cells under five band-mixture assumptions, from 38.8% to 61.5%, with the observed mixture at 46.0%"
+      },
+      {
+        "command": "python code/m3_exec.py",
+        "checks": 5,
+        "covers": "the baseline execution rate per configuration, the summed four cells over the 87 analysable cells, and the bound that separates a sparse c from a defective criterion: o_r/c is bounded near 1.5:1 at this rate but observed at 9.9:1"
+      }
+    ],
+    "total_checks": 142,
+    "note": "Every command above exits non-zero on a mismatch and prints the computed value next to the value printed in the manuscript. Do not pass --quiet to make_all.py when verifying: that flag skips the comparison entirely."
+  },
+  "files_added_for_closure": [
+    "code/make_all.py",
+    "code/calc_layers.py",
+    "derived/paper-numbers.json"
+  ],
+  "derived_files": [
+    {
+      "file": "external-classifier.jsonl",
+      "sha256": "cb6d2aae0e0eff080298fec7c56cb4c4f1f14d29eb9d9a2e4358a25baaa70d6f",
+      "bytes": 19079
+    },
+    {
+      "file": "external-fourcell.json",
+      "sha256": "f40d7a8958587922257ff94084c8fe70ff3ab639c77033a4ad9831f669dde2ae",
+      "bytes": 674
+    },
+    {
+      "file": "paper-numbers.json",
+      "sha256": "aea73ca41d095681cd5556a31d97f821820aa93b6de18ba7e44eac49b9fbc73b",
+      "bytes": 3048
+    },
+    {
+      "file": "runs-v2-chat-A1-fourcell.json",
+      "sha256": "7413d2fdc13ebb8bcd3b93d3fac737bd496771506261f26ac3ab3ac5d322a3df",
+      "bytes": 3985
+    },
+    {
+      "file": "runs-v2-chat-holdout-fourcell.json",
+      "sha256": "fd65109d83593a4f0f7c9d8e371e167f2715dfc9aa7001921c5c8d33f9e82349",
+      "bytes": 3962
+    },
+    {
+      "file": "runs-v2-mm-flash-A1-fourcell.json",
+      "sha256": "71e1bd3779d3fd2de29de73d8945a707fc6b0eda7e3b21c64c8f263d6fdd426b",
+      "bytes": 3981
+    },
+    {
+      "file": "runs-v2-reasoner-A1-fourcell.json",
+      "sha256": "7c61067bebde0679c0447b8d46b2d2f684b901e4f87d5c027b8b39d6569da988",
+      "bytes": 3997
+    }
+  ]
+}

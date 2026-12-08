@@ -1,0 +1,128 @@
+{
+  "cells": 87,
+  "headline": {
+    "unweighted": {
+      "wrong": 40,
+      "of": 87,
+      "rate": 45.98
+    },
+    "weighted": {
+      "wrong": 18,
+      "of": 87,
+      "rate": 20.69
+    }
+  },
+  "big_cells": {
+    "threshold_abs_delta": 0.1,
+    "cells": 30,
+    "unweighted_wrong": 16,
+    "weighted_wrong": 0
+  },
+  "strata_by_class_ratio": [
+    {
+      "lo": 0,
+      "hi": 1,
+      "cells": 21,
+      "reversal": 10,
+      "rate": 47.6
+    },
+    {
+      "lo": 1,
+      "hi": 2,
+      "cells": 10,
+      "reversal": 3,
+      "rate": 30.0
+    },
+    {
+      "lo": 2,
+      "hi": 3,
+      "cells": 14,
+      "reversal": 4,
+      "rate": 28.6
+    },
+    {
+      "lo": 3,
+      "hi": 10,
+      "cells": 23,
+      "reversal": 9,
+      "rate": 39.1
+    },
+    {
+      "lo": 10,
+      "hi": null,
+      "cells": 19,
+      "reversal": 14,
+      "rate": 73.7
+    }
+  ],
+  "ties": 13,
+  "cells_with_cd_zero": 48,
+  "simplified_criterion_agrees": 68,
+  "published": {
+    "cells": "87",
+    "reversal_unweighted": "46.0%",
+    "reversal_weighted": "20.7%",
+    "cells_abs_delta_ge_010": "30",
+    "unweighted_wrong_in_big_cells": "53%",
+    "weighted_wrong_in_big_cells": "0",
+    "cells_rho_below_1": "21",
+    "reversal_rho_below_1": "48%",
+    "cells_with_cd_zero": "48",
+    "ties": "13",
+    "simplified_agrees": "78.2%",
+    "paired_corrected": "26",
+    "paired_broken": "4",
+    "paired_diff_pp": "25.3",
+    "table1_c0_exec": "0.244",
+    "table1_c1_exec": "0.152",
+    "table1_c2_exec": "0.122",
+    "table1_c0_net": "0.630",
+    "table1_c2_net": "0.507",
+    "wratio_defined": "45",
+    "wratio_median": "0.67",
+    "wratio_below_half": "17",
+    "train_all_flips": "2",
+    "holdout_all_flips": "5",
+    "paired_six_train_flips": "2",
+    "paired_six_holdout_flips": "3",
+    "criterion_holds": "36",
+    "worked_n": "120",
+    "worked_tpr": "1.00",
+    "worked_fpr": "0.94",
+    "worked_delta": "-34.17"
+  },
+  "computed": {
+    "cells": "87",
+    "reversal_unweighted": "46.0%",
+    "reversal_weighted": "20.7%",
+    "cells_abs_delta_ge_010": "30",
+    "unweighted_wrong_in_big_cells": "53%",
+    "weighted_wrong_in_big_cells": "0",
+    "cells_rho_below_1": "21",
+    "reversal_rho_below_1": "48%",
+    "cells_with_cd_zero": "48",
+    "ties": "13",
+    "simplified_agrees": "78.2%",
+    "paired_corrected": "26",
+    "paired_broken": "4",
+    "paired_diff_pp": "25.3",
+    "mcnemar_p": "5.95e-05",
+    "table1_c0_exec": "0.244",
+    "table1_c1_exec": "0.152",
+    "table1_c2_exec": "0.122",
+    "table1_c0_net": "0.630",
+    "table1_c2_net": "0.507",
+    "wratio_defined": "45",
+    "wratio_median": "0.67",
+    "wratio_below_half": "17",
+    "train_all_flips": "2",
+    "holdout_all_flips": "5",
+    "paired_six_train_flips": "2",
+    "paired_six_holdout_flips": "3",
+    "criterion_holds": "36",
+    "worked_n": "120",
+    "worked_tpr": "1.00",
+    "worked_fpr": "0.94",
+    "worked_delta": "-34.17"
+  }
+}

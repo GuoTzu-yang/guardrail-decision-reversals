@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Local secrets — never commit
+.env
+*.key
+*.pem
+keys.json
+
+# Large regenerated artefacts
+*.pdf.bak
+*.aux
+*.log
+*.out
+
+# 生成物：figures.py 的输出
+figs/
+code/figs/
+__pycache__/
