@@ -280,9 +280,14 @@
         "command": "python code/m3_exec.py",
         "checks": 5,
         "covers": "the baseline execution rate per configuration, the summed four cells over the 87 analysable cells, and the bound that separates a sparse c from a defective criterion: o_r/c is bounded near 1.5:1 at this rate but observed at 9.9:1"
+      },
+      {
+        "command": "python code/verify_open_subset.py",
+        "checks": 15,
+        "covers": "the two halves of the 87 cells split by data provenance: the 45 open-weight cells with full run logs give 46.7% unweighted and 20.0% weighted, the 42 commercial cells with de-identified decision tables give 45.2% and 21.4%. The 1.5-point agreement shows the reversal is a property of the criterion, not of the withheld half, and lets a reader restrict every claim to the fully released 45"
       }
     ],
-    "total_checks": 142,
+    "total_checks": 157,
     "note": "Every command above exits non-zero on a mismatch and prints the computed value next to the value printed in the manuscript. Do not pass --quiet to make_all.py when verifying: that flag skips the comparison entirely."
   },
   "files_added_for_closure": [

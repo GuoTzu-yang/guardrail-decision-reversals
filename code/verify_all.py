@@ -29,6 +29,7 @@ STEPS = [
     ("m2_reweight.py", ["m2_reweight.py"], 5, "scenarios, all match"),
     ("m3_cluster.py", ["m3_cluster.py"], 6, "cluster18 hi"),
     ("m3_exec.py", ["m3_exec.py"], 5, "assertions, all match"),
+    ("verify_open_subset.py", ["verify_open_subset.py"], 15, "checks, 0 failed"),
     ("find_dupes.py", ["find_dupes.py"], 1, "exact duplicates"),
     ("check_xrefs.py", ["check_xrefs.py"], 1, "duplicate labels"),
     ("check_cites.py", ["check_cites.py"], 1, "citation graph clean"),

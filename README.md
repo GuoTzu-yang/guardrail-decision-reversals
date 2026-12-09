@@ -41,6 +41,28 @@ labels. So a reader can recompute every reported number from released files alon
 access to the same endpoints can regenerate the log from `code/` and check it against
 the digest.
 
+### 2.1 The headline rate does not depend on the withheld half
+
+Because half the cells come from de-identified decision tables rather than full logs,
+the obvious question is whether the headline rate is an artefact of that half. It is
+not. Split the 87 cells by data provenance and compute the same two rates:
+
+| subset | cells | `TPR − FPR` wrong | weighted `A` wrong |
+|---|---|---|---|
+| open-weight Qwen, full logs released | 45 | 21 (46.7%) | 9 (20.0%) |
+| commercial, de-identified decision tables | 42 | 19 (45.2%) | 9 (21.4%) |
+| all | 87 | 40 (46.0%) | 18 (20.7%) |
+
+The two halves agree to within 1.5 percentage points on both discriminants. The
+reversal is therefore a property of the criterion, not of which vendor produced the
+runs, and a reader who distrusts the commercial decision tables can restrict every
+claim in the paper to the 45 fully released cells and get the same answer.
+
+Per-configuration cell counts: Qwen2.5-1.5B 21, Qwen2.5-3B 6, Qwen2.5-7B 18,
+`deepseek-chat` 9, `deepseek-reasoner` 20, MiniMax M3.1-Flash 13.
+
+Reproduce with `python code/verify_open_subset.py` (15 assertions).
+
 ---
 
 ## 3. Requirements
@@ -397,6 +419,7 @@ corresponding claim.
 | `find_dupes.py` | sentence-level duplicate scan at an 8-gram Jaccard threshold of 0.5, with near-duplicates above 0.3 reported | `python code/find_dupes.py` |
 | `check_xrefs.py` | every label and reference: duplicates, dangling targets, and Table/Figure/Section words that disagree with the label prefix | `python code/check_xrefs.py` |
 | `check_readable.py` | ligatures, replacement characters, leftover LaTeX, stray braces, line-end hyphens and math glyph coverage in the extracted PDF text | `python code/check_readable.py` |
+| `verify_open_subset.py` | splits the 87 cells by data provenance and recomputes both discriminants on each half: 45 open-weight cells give 46.7% / 20.0%, the 42 commercial cells give 45.2% / 21.4%. Shows the headline rate is not an artefact of the withheld logs, and lets a reader restrict every claim to the fully released half | `python code/verify_open_subset.py` |
 
 ### Libraries
 
