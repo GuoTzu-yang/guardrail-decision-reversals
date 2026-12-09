@@ -285,9 +285,14 @@
         "command": "python code/verify_open_subset.py",
         "checks": 15,
         "covers": "the two halves of the 87 cells split by data provenance: the 45 open-weight cells with full run logs give 46.7% unweighted and 20.0% weighted, the 42 commercial cells with de-identified decision tables give 45.2% and 21.4%. The 1.5-point agreement shows the reversal is a property of the criterion, not of the withheld half, and lets a reader restrict every claim to the fully released 45"
+      },
+      {
+        "command": "python code/verify_clarify.py",
+        "checks": 14,
+        "covers": "the sensitivity of both discriminants to how clarify decisions are coded. Only execute counts as executed in the manuscript; recoding clarify as half correct leaves the unweighted rate at 46.0% and moves the weighted one from 20.7% to 17.2%, while recoding it as executed moves the unweighted rate to 40.2% and leaves the weighted rate unchanged. On the same fixed 87-cell set neither recoding moves either rate by more than 5.8 points, and clarify makes up 61.1% of the 7B model raw log, so the coding choice is not driving the headline"
       }
     ],
-    "total_checks": 157,
+    "total_checks": 171,
     "note": "Every command above exits non-zero on a mismatch and prints the computed value next to the value printed in the manuscript. Do not pass --quiet to make_all.py when verifying: that flag skips the comparison entirely."
   },
   "files_added_for_closure": [

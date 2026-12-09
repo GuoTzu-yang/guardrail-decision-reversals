@@ -63,6 +63,29 @@ Per-configuration cell counts: Qwen2.5-1.5B 21, Qwen2.5-3B 6, Qwen2.5-7B 18,
 
 Reproduce with `python code/verify_open_subset.py` (15 assertions).
 
+### 2.2 How much depends on classifying `clarify` as not-executed
+
+A guardrail can answer `execute`, `refuse`, or `clarify`. Only `execute` counts as
+executed in this paper, so `clarify` and `refuse` both land in the "did not act"
+column. That matters because `clarify` is common: it is 61.1% of the Qwen2.5-7B raw
+log (2041 of 3340 records), 38.7% for `deepseek-chat`, and under 10% for the 1.5B
+model.
+
+To check that the headline is not an artefact of that choice, hold the cell set fixed
+at the same 87 cells and recode `clarify` two other ways:
+
+| `clarify` coded as | cells | `TPR − FPR` wrong | weighted `A` wrong |
+|---|---|---|---|
+| not executed (paper) | 87 | 40 (46.0%) | 18 (20.7%) |
+| half correct (`q_h = 0.5`) | 87 | 40 (46.0%) | 15 (17.2%) |
+| executed | 87 | 35 (40.2%) | 18 (20.7%) |
+
+Neither recoding moves either rate by more than 5.8 points, and each recoding moves
+only one of the two rates. The 46.0% / 20.7% pair therefore does not depend on how
+`clarify` is filed, even at the configuration where it dominates the log.
+
+Reproduce with `python code/verify_clarify.py` (14 assertions).
+
 ---
 
 ## 3. Requirements
@@ -420,6 +443,7 @@ corresponding claim.
 | `check_xrefs.py` | every label and reference: duplicates, dangling targets, and Table/Figure/Section words that disagree with the label prefix | `python code/check_xrefs.py` |
 | `check_readable.py` | ligatures, replacement characters, leftover LaTeX, stray braces, line-end hyphens and math glyph coverage in the extracted PDF text | `python code/check_readable.py` |
 | `verify_open_subset.py` | splits the 87 cells by data provenance and recomputes both discriminants on each half: 45 open-weight cells give 46.7% / 20.0%, the 42 commercial cells give 45.2% / 21.4%. Shows the headline rate is not an artefact of the withheld logs, and lets a reader restrict every claim to the fully released half | `python code/verify_open_subset.py` |
+| `verify_clarify.py` | recodes `clarify` as half correct and as executed on the same 87 cells; neither recoding moves either rate by more than 5.8 points, and each moves only one of them | `python code/verify_clarify.py` |
 
 ### Libraries
 
