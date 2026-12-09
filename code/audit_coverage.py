@@ -17,6 +17,7 @@ NOT_ASSERTING = {"cases_v2.py", "figures.py", "fig_phase.py", "fig_dist.py",
                  "external_classifier.py", "pipeline.py", "pipeline7.py",
                  "derive_fourcell.py",   # generator: aggregates decision tables
                  "run_readme_steps.py",  # slow: runs 10 subprocesses incl. all figures
+                 "verify_data_only.py",  # aggregator: runs the data subset, would recurse
                  "audit_coverage.py"}    # this file: it checks the others, not itself
 
 

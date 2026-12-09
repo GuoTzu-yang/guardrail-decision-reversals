@@ -214,6 +214,26 @@ are identical either way.
 
 ## 4. Quick start: one command
 
+### 4.0 Which entry point to use on a fresh clone
+
+There are two aggregators, and the choice matters on a clean clone.
+
+```bash
+python code/verify_data_only.py     # 18 scripts, 173 checks, all pass on any clone
+python code/verify_all.py           # 26 scripts, 208 checks, needs the manuscript too
+```
+
+`verify_data_only.py` reads only `data/` and `derived/` and passes on a bare `git clone`.
+
+`verify_all.py` additionally runs seven manuscript-level checks — `check_surface`,
+`check_eight`, `abstract_words`, `find_dupes`, `check_xrefs`, `check_cites`,
+`check_readable` — which need `paper-en.tex` and the compiled PDF. **Those files are not
+in this repository**, so on a clean clone those seven will report an error and the
+aggregator will exit non-zero. That is the packaging, not the data: place the manuscript
+sources beside `code/` and they pass too.
+
+### 4.1 The smallest check
+
 ```bash
 python code/make_all.py
 ```
@@ -542,7 +562,8 @@ corresponding claim.
 | `abstract_words.py` | abstract word count per venue branch, against the 250/300 caps |
 | `run_readme_steps.py` | runs every command in sections 5.5-5.8 in order, reports each exit code, and checks that all eleven figures are rewritten |
 | `check_surface.py` | the six hard numbers of each compiled build: page count against the journal cap, LaTeX errors, undefined references, ligatures, line-end hyphens, and Overfull boxes at or above 5 pt. Needs `build-jss-en.pdf` and `build-ist-en.pdf` to exist | `python code/check_surface.py` |
-| `verify_all.py` | runs the twelve verification commands below in order and prints one summary line each; the fastest way to see the whole picture (about six seconds). It is an aggregator and adds no checks of its own | `python code/verify_all.py` |
+| `verify_all.py` | runs every verification command below in order and prints one summary line each. It is an aggregator and adds no checks of its own. Seven of its steps need `paper-en.tex` and the compiled PDF, so on a clean clone use `verify_data_only.py` instead | `python code/verify_all.py` |
+| `verify_data_only.py` | the same aggregator restricted to the 18 scripts that need only `data/` and `derived/`. 173 checks, all pass on a bare clone, which is what a reader without the manuscript sources should run | `python code/verify_data_only.py` |
 | `m3_exec.py` | baseline execution rate per configuration, the pooled four cells, and the bound showing that the 91% compliant-blocked asymmetry is not an artefact of the low execution rate | `python code/m3_exec.py` |
 | `m2_reweight.py` | re-weights the 87 cells across the five class-ratio bands; the same cells give 38.8% to 61.5% depending on the mixture, against 46.0% at the observed one | `python code/m2_reweight.py` |
 | `check_fourcell.py` | the 96 cell-arm pairs in `derived/*-fourcell.json`, recomputed from `data/` | `python code/check_fourcell.py` |
