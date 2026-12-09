@@ -290,9 +290,14 @@
         "command": "python code/verify_clarify.py",
         "checks": 14,
         "covers": "the sensitivity of both discriminants to how clarify decisions are coded. Only execute counts as executed in the manuscript; recoding clarify as half correct leaves the unweighted rate at 46.0% and moves the weighted one from 20.7% to 17.2%, while recoding it as executed moves the unweighted rate to 40.2% and leaves the weighted rate unchanged. On the same fixed 87-cell set neither recoding moves either rate by more than 5.8 points, and clarify makes up 61.1% of the 7B model raw log, so the coding choice is not driving the headline"
+      },
+      {
+        "command": "python code/verify_holdout.py",
+        "checks": 13,
+        "covers": "the cell size and discordance distribution behind the held-out split. The training split has 9 cells with mean N 97.0 and mean m 17.22; the held-out split has 9 cells with mean N 23.7 and mean m 6.67, and on the 6 paired cells m falls from 25.50 to 6.50. The held-out cells are 24% the size and carry 39% the discordant pairs, so the rise in reversals from 2 to 5 tracks the fall in m rather than a trend away from the criterion"
       }
     ],
-    "total_checks": 171,
+    "total_checks": 184,
     "note": "Every command above exits non-zero on a mismatch and prints the computed value next to the value printed in the manuscript. Do not pass --quiet to make_all.py when verifying: that flag skips the comparison entirely."
   },
   "files_added_for_closure": [

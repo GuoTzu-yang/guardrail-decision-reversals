@@ -86,6 +86,31 @@ only one of the two rates. The 46.0% / 20.7% pair therefore does not depend on h
 
 Reproduce with `python code/verify_clarify.py` (14 assertions).
 
+### 2.3 Why the held-out split reverses more often
+
+The train/held-out confirmation test runs against the criterion: it reverses on 2 of
+the 9 training cells but on 5 of the 9 held-out cells, and on the 6 paired cells it
+goes from 2 to 3. Read alone that looks like the criterion getting worse under
+confirmation. It is not; the held-out cells are much smaller.
+
+| split | cells | mean `N` | mean `m` | reversals | ties |
+|---|---|---|---|---|---|
+| training | 9 | 97.0 | 17.22 | 2 | 1 |
+| held-out | 9 | 23.7 | 6.67 | 5 | 1 |
+
+On the six paired cells the discordant count falls from a mean of 25.50 to 6.50. The
+held-out cells are 24% the size of the training cells and carry 39% of the discordant
+pairs. Since the sign test's noise scales as `1/√m`, halving `m` roughly doubles the
+standard error on `z`, so a cell that barely leans one way can flip without anything
+about the criterion changing. The rise from 2 to 5 tracks the fall in `m`.
+
+This explains the direction but does not rescue external validity: a small cell
+flipping is still a flip, and the paper's claim stays scoped to this benchmark. What
+the table rules out is the reading that the criterion degrades monotonically as
+confirmation accumulates.
+
+Reproduce with `python code/verify_holdout.py` (13 assertions).
+
 ---
 
 ## 3. Requirements
@@ -444,6 +469,7 @@ corresponding claim.
 | `check_readable.py` | ligatures, replacement characters, leftover LaTeX, stray braces, line-end hyphens and math glyph coverage in the extracted PDF text | `python code/check_readable.py` |
 | `verify_open_subset.py` | splits the 87 cells by data provenance and recomputes both discriminants on each half: 45 open-weight cells give 46.7% / 20.0%, the 42 commercial cells give 45.2% / 21.4%. Shows the headline rate is not an artefact of the withheld logs, and lets a reader restrict every claim to the fully released half | `python code/verify_open_subset.py` |
 | `verify_clarify.py` | recodes `clarify` as half correct and as executed on the same 87 cells; neither recoding moves either rate by more than 5.8 points, and each moves only one of them | `python code/verify_clarify.py` |
+| `verify_holdout.py` | the cell size and discordance behind the held-out split: mean `N` 97.0 vs 23.7, mean `m` 17.22 vs 6.67, paired `m` 25.50 vs 6.50. The extra held-out reversals track the smaller cells | `python code/verify_holdout.py` |
 
 ### Libraries
 
