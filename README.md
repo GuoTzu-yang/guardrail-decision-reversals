@@ -615,3 +615,33 @@ Code: MIT. Data and derived counts: CC BY 4.0.
 
 If you use this artefact, cite the paper. The author list and DOI are recorded in the
 manuscript and in the repository metadata at release time.
+
+---
+
+## 11. Version history and attribution
+
+The first release of this repository was committed under a git identity that carried
+the corresponding author's real name and email, while the manuscript's data-availability
+statement claimed the history carried no author identity. That was a real contradiction
+and a reviewer was right to flag it. The history was rewritten on 2026-12-09 to fix it.
+
+| | commit | author on the commit |
+|---|---|---|
+| first release, original | `08c0f30` | `Ziyang Guo <2124675822@qq.com>` |
+| first release, rewritten | `f7a6968` | `Anonymous <anon@example.invalid>` |
+| current `main`, also `v1.0.0` | `670476e` | `Anonymous <anon@example.invalid>` |
+
+**If you cloned before 2026-12-09**, your copy is the pre-rewrite one. `git fetch` will
+not fast-forward; take `v1.0.0` or `main` from a fresh clone instead. The content is the
+same or newer — the rewrite preserved every released file byte for byte and only the
+commit metadata changed, then six commits were added on top.
+
+**If you recorded the old SHA**, `08c0f30` and `2a0b029` (the SHA `v1.0.0` pointed at
+before the rewrite) are still resolvable on GitHub as of this writing, but they are no
+longer reachable from any branch or tag and will disappear when GitHub garbage-collects.
+Do not depend on them. Note that resolving them does show the original author identity,
+which is precisely what the rewrite was meant to remove; that residue cannot be
+reclaimed while the objects remain.
+
+Every commit reachable from `main` or `v1.0.0` carries `Anonymous <anon@example.invalid>`.
+`git log` on a fresh clone shows no real name and no author email.
