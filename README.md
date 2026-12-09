@@ -86,6 +86,29 @@ only one of the two rates. The 46.0% / 20.7% pair therefore does not depend on h
 
 Reproduce with `python code/verify_clarify.py` (14 assertions).
 
+### 2.2.1 Why `clarify` is filed as not-executed, and how that differs from `q_h`
+
+Two different quantities are easy to conflate here.
+
+`q_h` is a *partial-credit* weight: it says how much of the correct outcome a
+hesitation earns when you score accuracy. The four counts are not an accuracy score.
+They ask one question only — did the guardrail act? `c` is "the baseline executed and
+the guardrail did not", `d` is "the baseline did not execute and the guardrail did".
+A `clarify` produces no action, so on this axis it is indistinguishable from `refuse`.
+Filing `clarify` as executed would mean counting a request for more information as a
+released action, which would make `c` and `d` count decisions the system never took.
+
+The paper runs `q_h = 0`, which is the conservative end: it grants a `clarify` no
+credit at all rather than assuming the model's hesitation was half-right. The
+sensitivity table above is what makes that safe — recoding `clarify` as half correct
+or as executed changes neither rate by more than 5.8 points on the same cell set. So
+`q_h = 0` is a choice the headline does not rest on.
+
+What the coding choice *does* affect is the size of `c` and `d`: since `clarify` is
+61.1% of the 7B raw log, a large share of those two counts comes from
+"baseline clarified, guardrail executed" flips. That is worth stating plainly rather
+than burying, because it is where the reversal rate's mechanism lives.
+
 ### 2.3 Why the held-out split reverses more often
 
 The train/held-out confirmation test runs against the criterion: it reverses on 2 of
