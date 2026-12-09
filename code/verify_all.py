@@ -32,6 +32,7 @@ STEPS = [
     ("verify_open_subset.py", ["verify_open_subset.py"], 15, "checks, 0 failed"),
     ("verify_clarify.py", ["verify_clarify.py"], 14, "checks, 0 failed"),
     ("verify_holdout.py", ["verify_holdout.py"], 13, "checks, 0 failed"),
+    ("verify_rescue.py", ["verify_rescue.py"], 13, "checks, 0 failed"),
     ("find_dupes.py", ["find_dupes.py"], 1, "exact duplicates"),
     ("check_xrefs.py", ["check_xrefs.py"], 1, "duplicate labels"),
     ("check_cites.py", ["check_cites.py"], 1, "citation graph clean"),

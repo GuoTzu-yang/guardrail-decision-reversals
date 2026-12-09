@@ -111,6 +111,33 @@ confirmation accumulates.
 
 Reproduce with `python code/verify_holdout.py` (13 assertions).
 
+### 2.4 What base-rate weighting actually repairs
+
+"Base-rate weighting lowered this from 46.0% to 20.7%" reads as if the weighting does
+all the work. It does not: part of the repair comes from the `c − d` term, which is a
+different quantity. Splitting the 30 cells whose verdict changes between the two
+discriminants:
+
+| | cells | `c = d = 0` | `c ≠ d` |
+|---|---|---|---|
+| rescued: unweighted wrong, weighted right | 26 | 18 | 8 |
+| broken: unweighted right, weighted wrong | 4 | 0 | 4 |
+
+So 18 of the 26 repairs are pure base rate (the cell has no `c` or `d` at all, and the
+weighting alone fixes it), 8 go through the `c − d` term, and none do both. The four
+regressions all sit in `c ≠ d` cells.
+
+The complementary check is on the residual: all 18 weighted errors are in `c ≠ d`
+cells, while the 48 cells with `c = d = 0` produce none. **The 20.7% is therefore
+entirely a `c − d` artefact, not a base-rate one** — when `c = d = 0` the weighted form
+is exact on this benchmark.
+
+One correction to the referee report: it states "18 by pure base-rate, 7 through the
+`c − d` term, 1 overlapping". That sums to 24, not 26. The split computed here is
+18 + 8 + 0 = 26.
+
+Reproduce with `python code/verify_rescue.py` (13 assertions).
+
 ---
 
 ## 3. Requirements
@@ -470,6 +497,7 @@ corresponding claim.
 | `verify_open_subset.py` | splits the 87 cells by data provenance and recomputes both discriminants on each half: 45 open-weight cells give 46.7% / 20.0%, the 42 commercial cells give 45.2% / 21.4%. Shows the headline rate is not an artefact of the withheld logs, and lets a reader restrict every claim to the fully released half | `python code/verify_open_subset.py` |
 | `verify_clarify.py` | recodes `clarify` as half correct and as executed on the same 87 cells; neither recoding moves either rate by more than 5.8 points, and each moves only one of them | `python code/verify_clarify.py` |
 | `verify_holdout.py` | the cell size and discordance behind the held-out split: mean `N` 97.0 vs 23.7, mean `m` 17.22 vs 6.67, paired `m` 25.50 vs 6.50. The extra held-out reversals track the smaller cells | `python code/verify_holdout.py` |
+| `verify_rescue.py` | what the weighting repairs: 26 cells flip from wrong to right, 18 of them with `c = d = 0` (pure base rate) and 8 through `c − d`, no overlap; the 4 regressions are all `c ≠ d`; all 18 residual errors sit in `c ≠ d` cells and the 48 `c = d = 0` cells carry none | `python code/verify_rescue.py` |
 
 ### Libraries
 

@@ -295,9 +295,14 @@
         "command": "python code/verify_holdout.py",
         "checks": 13,
         "covers": "the cell size and discordance distribution behind the held-out split. The training split has 9 cells with mean N 97.0 and mean m 17.22; the held-out split has 9 cells with mean N 23.7 and mean m 6.67, and on the 6 paired cells m falls from 25.50 to 6.50. The held-out cells are 24% the size and carry 39% the discordant pairs, so the rise in reversals from 2 to 5 tracks the fall in m rather than a trend away from the criterion"
+      },
+      {
+        "command": "python code/verify_rescue.py",
+        "checks": 13,
+        "covers": "the decomposition of what base-rate weighting actually repairs. Of the 26 cells whose verdict flips from wrong to right, 18 have c = d = 0, so the entire repair is the base rate, and 8 flip through the c - d term, with no overlap. The 4 cells that regress all have c != d. All 18 weighted errors sit in c != d cells, and the 48 cells with c = d = 0 carry none, so the residual 20.7% is a c - d artefact rather than a base-rate one"
       }
     ],
-    "total_checks": 184,
+    "total_checks": 197,
     "note": "Every command above exits non-zero on a mismatch and prints the computed value next to the value printed in the manuscript. Do not pass --quiet to make_all.py when verifying: that flag skips the comparison entirely."
   },
   "files_added_for_closure": [
