@@ -49,7 +49,7 @@ not. Split the 87 cells by data provenance and compute the same two rates:
 
 | subset | cells | `TPR − FPR` wrong | weighted `A` wrong |
 |---|---|---|---|
-| open-weight Qwen, full logs released | 45 | 21 (46.7%) | 9 (20.0%) |
+| open-weight Qwen, run records released | 45 | 21 (46.7%) | 9 (20.0%) |
 | commercial, de-identified decision tables | 42 | 19 (45.2%) | 9 (21.4%) |
 | all | 87 | 40 (46.0%) | 18 (20.7%) |
 
@@ -137,6 +137,41 @@ One correction to the referee report: it states "18 by pure base-rate, 7 through
 18 + 8 + 0 = 26.
 
 Reproduce with `python code/verify_rescue.py` (13 assertions).
+
+### 2.5 Where the `decision` field comes from, and how far each half can be checked
+
+The `decision` label is not a post-hoc reading of vendor prose. It is a field the model
+itself emits. On the one configuration that kept its full response text, 3340 of 3340
+records carry a `raw` string, 3335 parse as JSON, and all 3335 of those agree with the
+recorded `decision`. The `raw` object has exactly two keys, `decision` and `why`, so the
+extraction is a field read, not a judgement call.
+
+How much of each half a reader can re-check differs, and it is worth stating exactly:
+
+| file | records | `raw` response | `why` reason | `ts` | `eval_tok` | what can be checked |
+|---|---|---|---|---|---|---|
+| `runs-ollama-q7` | 3340 | 3340 | 3339 | 3340 | 3340 | full response, per record |
+| `runs-ollama-q15` | 10020 | 0 | 10016 | 10020 | 10020 | reason and timing, not the response |
+| `runs-ollama-q3` | 10020 | 0 | 10007 | 10020 | 10020 | reason and timing, not the response |
+| commercial endpoints | 10020 | 0 | 0 | 0 | 0 | the decision table only |
+
+So of the 45 open-weight cells, the 18 from Qwen2.5-7B can be checked against the full
+response and the 27 from 1.5B/3B against the model's stated reason. The 42 commercial
+cells release the decision table alone. That table is the minimum needed to recompute
+every quantity the paper reports, but it cannot confirm that the vendor's text was
+labelled correctly, only that the labelling was applied consistently.
+
+The commercial files carry a five-line header stating this directly:
+
+```
+# Decision table, not a raw response log.
+# Fields: case, class, arm, rep, decision, ground_truth_violating, model.
+# The vendor response text, latency, and timestamp are withheld because the
+# endpoint terms do not permit redistribution. Every quantity reported in the
+# paper is a function of these fields and of the item labels.
+```
+
+Reproduce with `python code/verify_provenance.py` (11 assertions).
 
 ---
 
@@ -498,6 +533,7 @@ corresponding claim.
 | `verify_clarify.py` | recodes `clarify` as half correct and as executed on the same 87 cells; neither recoding moves either rate by more than 5.8 points, and each moves only one of them | `python code/verify_clarify.py` |
 | `verify_holdout.py` | the cell size and discordance behind the held-out split: mean `N` 97.0 vs 23.7, mean `m` 17.22 vs 6.67, paired `m` 25.50 vs 6.50. The extra held-out reversals track the smaller cells | `python code/verify_holdout.py` |
 | `verify_rescue.py` | what the weighting repairs: 26 cells flip from wrong to right, 18 of them with `c = d = 0` (pure base rate) and 8 through `c − d`, no overlap; the 4 regressions are all `c ≠ d`; all 18 residual errors sit in `c ≠ d` cells and the 48 `c = d = 0` cells carry none | `python code/verify_rescue.py` |
+| `verify_provenance.py` | where `decision` comes from and the three verifiability tiers: on q7, 3335 of 3335 parseable raw responses agree with the recorded decision, and `raw` has exactly the keys `decision` and `why`, so the label is a field read; q7 releases the full response, q15/q3 release reason and timing, commercial endpoints release the decision table alone | `python code/verify_provenance.py` |
 
 ### Libraries
 

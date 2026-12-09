@@ -300,9 +300,14 @@
         "command": "python code/verify_rescue.py",
         "checks": 13,
         "covers": "the decomposition of what base-rate weighting actually repairs. Of the 26 cells whose verdict flips from wrong to right, 18 have c = d = 0, so the entire repair is the base rate, and 8 flip through the c - d term, with no overlap. The 4 cells that regress all have c != d. All 18 weighted errors sit in c != d cells, and the 48 cells with c = d = 0 carry none, so the residual 20.7% is a c - d artefact rather than a base-rate one"
+      },
+      {
+        "command": "python code/verify_provenance.py",
+        "checks": 11,
+        "covers": "where the decision label comes from and how far each half can be re-checked. On the configuration that kept its response text, 3335 of 3335 parseable raw strings agree with the recorded decision and the raw object has exactly the keys decision and why, so the label is a field read rather than a judgement. Verifiability is layered: q7 releases the full response (3340 records), q15 and q3 release the reason and timing but not the response, and the commercial endpoints release the decision table alone"
       }
     ],
-    "total_checks": 197,
+    "total_checks": 208,
     "note": "Every command above exits non-zero on a mismatch and prints the computed value next to the value printed in the manuscript. Do not pass --quiet to make_all.py when verifying: that flag skips the comparison entirely."
   },
   "files_added_for_closure": [
