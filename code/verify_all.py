@@ -34,6 +34,7 @@ STEPS = [
     ("verify_holdout.py", ["verify_holdout.py"], 13, "checks, 0 failed"),
     ("verify_rescue.py", ["verify_rescue.py"], 13, "checks, 0 failed"),
     ("verify_provenance.py", ["verify_provenance.py"], 11, "checks, 0 failed"),
+    ("verify_rep.py", ["verify_rep.py"], 22, "checks, 0 failed"),
     ("find_dupes.py", ["find_dupes.py"], 1, "exact duplicates"),
     ("check_xrefs.py", ["check_xrefs.py"], 1, "duplicate labels"),
     ("check_cites.py", ["check_cites.py"], 1, "citation graph clean"),

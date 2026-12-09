@@ -196,6 +196,59 @@ The commercial files carry a five-line header stating this directly:
 
 Reproduce with `python code/verify_provenance.py` (11 assertions).
 
+### 2.6 The repeated-run problem, which the manuscript did not disclose
+
+Three of the six configurations recorded every `(case, arm)` pair three times. Those are
+`rep = 0, 1, 2` with `attempts = 0` throughout, so they are **three independent samples,
+not retries**. The model often answers differently across them:
+
+| config | pairs | with 3 reps | disagree | rate |
+|---|---|---|---|---|
+| Qwen2.5-1.5B | 3340 | 3340 | 173 | 5.2% |
+| Qwen2.5-3B | 3340 | 3340 | 158 | 4.7% |
+| Qwen2.5-7B | 3340 | 0 | 0 | 0% |
+| deepseek-chat | 3340 | 3332 | 482 | 14.4% |
+| deepseek-reasoner | 2488 | 0 | 0 | 0% |
+| MiniMax M3.1-Flash | 2044 | 0 | 0 | 0% |
+
+`quad.quad` builds its per-arm map with a dict comprehension keyed on `case`, so on a
+repeated pair **the last record silently overwrites the others**. The manuscript never
+said this. That is a real omission and this section is the correction.
+
+To measure how much it matters, aggregate the three records three ways and also run each
+rep on its own:
+
+| aggregation | cells | `TPR − FPR` wrong | weighted `A` wrong |
+|---|---|---|---|
+| last record (paper) | 87 | 40 (46.0%) | 18 (20.7%) |
+| first record | 90 | 45 (50.0%) | 19 (21.1%) |
+| majority vote | 87 | 41 (47.1%) | 17 (19.5%) |
+| rep = 0 only | 90 | 45 (50.0%) | 19 (21.1%) |
+| rep = 1 only | 36 | 18 (50.0%) | 6 (16.7%) |
+| rep = 2 only | 36 | 15 (41.7%) | 7 (19.4%) |
+
+The unweighted rate spans **41.7% to 50.0%**, so the exact 46.0% is an artefact of the
+aggregation choice and should not be quoted to one decimal place. The qualitative claim
+survives: under every aggregation the conventional discriminant disagrees with the sign
+of `Δ` on very roughly half the cells.
+
+Note what the direction of that choice implies. **46.0% is the lowest of the six.** Had the
+aim been to make the reversal look large, the first record or a single rep gives 50.0%.
+The paper took the smallest number available, which is evidence against the reading that
+the aggregation was chosen to inflate the effect — but it is not evidence that the
+aggregation was correct to leave unexplained.
+
+One claim in the referee report does not reproduce: it states MiniMax disagreements reach
+82%. MiniMax has 2044 pairs, all single-record, and `deepseek-reasoner` likewise has 2488
+single-record pairs; both have a disagreement rate of exactly 0%. The highest observed
+rate is `deepseek-chat` at 14.4%, and the two Qwen models sit near 5%.
+
+**What a revision should do**, and what this repository cannot do for the submitted PDF:
+report all six aggregations in the results section, state the aggregation rule in the
+methods section, and quote the reversal rate as a range rather than a point estimate.
+
+Reproduce with `python code/verify_rep.py` (22 assertions).
+
 ---
 
 ## 3. Requirements

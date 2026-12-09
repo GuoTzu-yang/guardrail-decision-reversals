@@ -305,9 +305,14 @@
         "command": "python code/verify_provenance.py",
         "checks": 11,
         "covers": "where the decision label comes from and how far each half can be re-checked. On the configuration that kept its response text, 3335 of 3335 parseable raw strings agree with the recorded decision and the raw object has exactly the keys decision and why, so the label is a field read rather than a judgement. Verifiability is layered: q7 releases the full response (3340 records), q15 and q3 release the reason and timing but not the response, and the commercial endpoints release the decision table alone"
+      },
+      {
+        "command": "python code/verify_rep.py",
+        "checks": 22,
+        "covers": "the repeated-run structure the manuscript did not disclose. Three configurations recorded each (case, arm) pair three times with attempts=0, so the reps are independent samples, and the model disagrees across them on 4.7% to 14.4% of pairs. quad.quad keys its map on case, so the last record silently wins. Aggregating by last, first, majority, or a single rep spans 41.7% to 50.0% unweighted, so the exact 46.0% is an artefact of the rule; it is also the lowest of the six, so the rule was not chosen to inflate the effect. The report claim that MiniMax reaches 82% does not reproduce: MiniMax and deepseek-reasoner are single-record throughout and disagree at 0%"
       }
     ],
-    "total_checks": 208,
+    "total_checks": 230,
     "note": "Every command above exits non-zero on a mismatch and prints the computed value next to the value printed in the manuscript. Do not pass --quiet to make_all.py when verifying: that flag skips the comparison entirely."
   },
   "files_added_for_closure": [
